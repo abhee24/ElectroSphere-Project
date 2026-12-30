@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ElectroSphere - a beginner-friendly guide to electronic components, laboratory instruments, sensors and Arduino boards.">
+<title>ElectroSphere | Electronics Learning Hub</title>
+<style>
+:root{--bg:#050b16;--panel:#0b192b;--panel2:#0d2038;--line:#1c4269;--blue:#48aaff;--text:#eaf3ff;--muted:#a9bdd4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+nav{position:sticky;top:0;z-index:20;background:#081426ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:800;color:var(--blue);white-space:nowrap}.logo span{color:#fff}
+nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}nav a{color:#c3d4e8;text-decoration:none;font-size:13px}nav a:hover{color:var(--blue)}
+.hero{min-height:440px;padding:75px 8%;display:flex;align-items:center;justify-content:space-between;gap:35px;background:radial-gradient(circle at 80% 40%,#123b70 0,transparent 34%),linear-gradient(120deg,#050b16,#0b1c34)}
+.hero-copy{max-width:650px}.eyebrow{color:#7bc5ff;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.12;margin:12px 0 18px}h1 span{color:var(--blue)}
+.hero p{color:var(--muted);max-width:580px;margin-bottom:25px}
+.btn{display:inline-block;background:#147ce5;color:white;text-decoration:none;padding:12px 22px;border-radius:7px;font-weight:bold}.btn:hover{background:#3299ff}
+.hero-visual{width:280px;height:280px;flex:0 0 280px;border:1px solid #348cdb;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 70px #147ce544}
+.hero-visual svg{width:190px}
+section{padding:65px 7%}.section-head{text-align:center;margin:0 auto 28px}.section-head h2{font-size:clamp(25px,3vw,34px);color:var(--blue)}.section-head p{color:var(--muted);margin-top:6px}
+.toolbar{max-width:620px;margin:0 auto 30px;display:flex;gap:10px;flex-wrap:wrap}
+#search{flex:1;min-width:220px;padding:13px 16px;border-radius:8px;background:#0b1b30;border:1px solid #285078;color:white;outline:none}
+#search:focus{border-color:var(--blue)}
+.count{padding:10px 14px;border:1px solid var(--line);border-radius:8px;color:#a9c8e6;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid #183b60;border-radius:12px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);border-color:#328de8;box-shadow:0 10px 28px #147ce522}
+.art{height:160px;background:radial-gradient(circle at 50% 45%,#173b60,#071323 72%);display:grid;place-items:center;border-bottom:1px solid #183b60}
+.art svg{width:150px;height:125px;filter:drop-shadow(0 5px 9px #0008)}
+.content{padding:17px 18px 19px}.content h3{color:#65baff;font-size:18px;margin-bottom:9px}
+.content ul{padding-left:18px;color:#c1d0e1;font-size:13px;line-height:1.55}.content li{margin:0 0 5px}
+.tag{display:inline-block;margin-top:12px;padding:4px 9px;border-radius:5px;background:#12345a;color:#7bc5ff;font-size:11px}
+.alt{background:#081426;border-top:1px solid #183b60;border-bottom:1px solid #183b60}
+.no-results{display:none;text-align:center;color:#a9bdd4;padding:35px}
+.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.intro-item{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:18px}.intro-item h3{color:#65baff;font-size:16px;margin-bottom:5px}.intro-item p{font-size:13px;color:var(--muted)}
+footer{text-align:center;background:#040914;padding:30px 15px;color:#879db7;font-size:13px}footer .logo{margin-bottom:6px}
+@media(max-width:760px){nav{flex-direction:column}nav ul{justify-content:center;gap:13px}.hero{flex-direction:column;text-align:center;padding:60px 7%}.hero-visual{width:210px;height:210px;flex-basis:210px}.hero-visual svg{width:145px}section{padding:50px 5%}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Electro<span>Sphere.</span></div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#basics">Basic Electronics</a></li>
+    <li><a href="#equipment">Lab Equipment</a></li>
+    <li><a href="#sensors">Sensors</a></li>
+    <li><a href="#arduino">Arduino</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">Beginner's electronics guide</div>
+    <h1>Navigate the World of <span>Electronics.</span></h1>
+    <p> Discover the parts, instruments, sensors, and boards behind modern electronics.</p>
+    <a class="btn" href="#basics">Start Exploring →</a>
+  </div>
+  <div class="hero-visual" aria-label="Illustration of an electronic microchip">
+    <svg viewBox="0 0 200 200" fill="none">
+      <rect x="42" y="42" width="116" height="116" rx="12" stroke="#4baaff" stroke-width="5"/>
+      <rect x="68" y="68" width="64" height="64" rx="5" fill="#1263ad" stroke="#7ac5ff" stroke-width="3"/>
+      <path d="M80 90H120M80 100H120M80 110H110" stroke="#d7edff" stroke-width="4"/>
+      <g stroke="#4baaff" stroke-width="4"><path d="M25 60H42M25 80H42M25 100H42M25 120H42M25 140H42M158 60H175M158 80H175M158 100H175M158 120H175M158 140H175"/></g>
+      <circle cx="100" cy="25" r="6" fill="#50b6ff"/><circle cx="100" cy="175" r="6" fill="#50b6ff"/>
+    </svg>
+  </div>
+</header>
+
+<section id="basics">
+  <div class="section-head"><h2>Basic Electronic Components</h2><p>Start with the building blocks found in electronic circuits.</p></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="Search components, equipment, sensors or Arduino..." aria-label="Search topics"><span class="count" id="count">30 components</span></div>
+  <div class="grid" id="componentGrid"></div>
+</section>
+
+<section class="alt" id="equipment">
+  <div class="section-head"><h2>Electronics Laboratory Equipment</h2><p>Tools and instruments used to build, measure and test circuits.</p></div>
+  <div class="grid" id="equipmentGrid"></div>
+</section>
+
+<section id="sensors">
+  <div class="section-head"><h2>Electronic Sensors</h2><p>Discover how electronic systems detect changes in the environment.</p></div>
+  <div class="grid" id="sensorGrid"></div>
+</section>
+
+<section class="alt" id="arduino">
+  <div class="section-head"><h2>Arduino & Development Boards</h2><p>Learn about programmable boards used in embedded systems and projects.</p></div>
+  <div class="grid" id="arduinoGrid"></div>
+</section>
+
+<section>
+  <div class="section-head"><h2>About ElectroSphere</h2><p>A simple starting point for curious electronics learners.</p></div>
+  <div class="intro-grid">
+    <div class="intro-item"><h3>Easy Learning</h3><p>Short explanations help beginners understand technical topics.</p></div>
+    <div class="intro-item"><h3>Visual Knowledge</h3><p>Custom illustrations make components easier to recognize.</p></div>
+    <div class="intro-item"><h3>Practical Uses</h3><p>Learn where components and instruments are used in real circuits.</p></div>
+    <div class="intro-item"><h3>Engineering Basics</h3><p>Build a foundation for embedded systems, IoT and robotics.</p></div>
+  </div>
+</section>
+
+<footer><div class="logo">Electro<span>Sphere.</span></div><p>Explore Electronics. Understand Technology. Build Innovation.</p><p>Designed for Electronics Engineering Learners.</p><br><p>© 2026 ElectroSphere | All Rights Reserved.</p></footer>
+
+<script>
+const componentData = [
+["Resistor","Passive component",["Opposes or limits the flow of electric current.","Resistance is measured in ohms (Ω).","Common types include fixed and variable resistors.","Colour bands or printed codes indicate resistance value.","Used for current limiting and voltage divider circuits."]],
+["Capacitor","Passive component",["Stores electrical energy in an electric field.","Capacitance is measured in farads (F).","Common types include ceramic, electrolytic and film.","Used for filtering, coupling and smoothing voltage.","Polarized capacitors must be connected with correct polarity."]],
+["Inductor","Passive component",["Stores energy in a magnetic field.","Usually made from a coil of insulated wire.","Inductance is measured in henries (H).","Opposes sudden changes in current.","Used in filters, converters and power supplies."]],
+["Transformer","Magnetic component",["Transfers AC energy between two or more windings.","Works through electromagnetic induction.","Can step voltage up or down.","Provides electrical isolation in many circuits.","Used in adapters, chargers and power systems."]],
+["Diode","Semiconductor",["Allows current mainly in one direction.","Has two terminals: anode and cathode.","Forward bias allows current to pass.","Reverse bias normally blocks current.","Used in rectifiers and reverse-polarity protection."]],
+["Zener Diode","Semiconductor",["Designed to operate in reverse breakdown.","Maintains an approximately constant voltage in its working region.","Has anode and cathode terminals.","Often used with a series current-limiting resistor.","Used for voltage reference and basic regulation."]],
+["LED","Optoelectronic component",["LED means Light Emitting Diode.","Produces light when forward biased.","Has an anode and a cathode.","Available in different colours and brightness levels.","Usually needs a suitable current-limiting resistor."]],
+["Photodiode","Optoelectronic component",["Converts light into an electrical current.","Usually operates in reverse bias for light detection.","Responds to the amount of light received.","Used in optical communication and light measurement.","Often found in remote receivers and sensing circuits."]],
+["Transistor (BJT)","Semiconductor",["BJT means Bipolar Junction Transistor.","Has three terminals: base, collector and emitter.","Available in NPN and PNP types.","A small base current controls a larger collector current.","Used as an electronic switch or amplifier."]],
+["MOSFET","Semiconductor",["MOSFET means Metal-Oxide-Semiconductor Field-Effect Transistor.","Has gate, drain and source terminals.","Voltage at the gate controls conduction.","Has very high input impedance.","Used in switching, motor control and power electronics."]],
+["Integrated Circuit (IC)","Semiconductor device",["Contains many electronic components on one chip.","Can perform a specific electronic function or many functions.","Available in different packages and pin counts.","Examples include timer, logic and memory ICs.","Used in almost every modern electronic device."]],
+["Operational Amplifier","Analog IC",["An op-amp is a high-gain differential voltage amplifier.","Commonly has inverting and non-inverting inputs.","Also has an output and power-supply connections.","Can be used in amplifiers, filters and comparators.","Feedback components help set its circuit behaviour."]],
+["Voltage Regulator","Power component",["Maintains a stable output voltage.","Can provide fixed or adjustable output voltage.","Available in linear and switching types.","Helps protect circuits from supply variations.","Examples include 7805 and LM317."]],
+["Thyristor (SCR)","Power semiconductor",["SCR means Silicon Controlled Rectifier.","Has anode, cathode and gate terminals.","A gate pulse can turn it on in forward bias.","It remains conducting until current falls below its holding level.","Used in controlled rectifiers and power control."]],
+["TRIAC","Power semiconductor",["Controls current in both directions of an AC cycle.","Has terminals MT1, MT2 and gate.","Can be triggered by a gate signal.","Used for AC power control and dimming.","Common in lamp dimmers and fan regulators."]],
+["Switch","Control component",["Opens or closes an electrical circuit.","Controls the flow of current.","Available in toggle, slide and rotary forms.","Can be used for manual ON/OFF control.","Choose a switch with suitable voltage and current ratings."]],
+["Push Button","Control component",["A button operated by pressing it.","Many types are momentary and return when released.","Normally open and normally closed types are available.","Used as an input in control circuits.","Common in doorbells, keyboards and reset circuits."]],
+["Relay","Electromechanical component",["An electrically operated switch.","A coil creates a magnetic field to move contacts.","Can control a separate circuit electrically.","Contacts may be normally open or normally closed.","Used in automation and electrical protection systems."]],
+["Fuse","Protection component",["Protects a circuit against excessive current.","Contains a metal element that melts when current is too high.","Must be replaced after it operates.","Available in different current and voltage ratings.","Always select the correct fuse rating and type."]],
+["Connector","Connection component",["Joins wires, cables or circuit boards.","Allows electrical connections to be made or removed.","Available in pin, socket, terminal and plug types.","Provides organized and reliable connections.","Choose a connector with suitable current and voltage ratings."]],
+["Potentiometer","Variable resistor",["A three-terminal adjustable resistor.","The middle terminal is the wiper.","Can provide an adjustable voltage divider output.","Resistance is measured in ohms (Ω).","Used in volume controls and calibration circuits."]],
+["Thermistor","Temperature-sensitive component",["A resistor whose resistance changes with temperature.","NTC resistance decreases as temperature rises.","PTC resistance increases as temperature rises.","Used for temperature sensing and protection.","Needs a suitable measurement circuit."]],
+["LDR","Light-sensitive component",["LDR means Light Dependent Resistor.","Its resistance changes with light intensity.","Resistance usually decreases as light increases.","Often used with a voltage divider.","Used in automatic lights and light detection circuits."]],
+["Crystal Oscillator","Timing component",["Uses a vibrating crystal to produce a stable frequency.","Commonly uses quartz as the resonator.","Provides a timing reference for electronic circuits.","Frequency is measured in hertz (Hz).","Used in clocks, microcontrollers and communication devices."]],
+["Microphone","Input transducer",["Converts sound waves into an electrical signal.","Available in dynamic, condenser and other types.","Output depends on sound and microphone design.","Used in recording and voice communication.","Often needs a preamplifier or signal-conditioning circuit."]],
+["Speaker","Output transducer",["Converts an electrical audio signal into sound.","A coil and diaphragm move to produce sound.","Commonly rated by impedance and power.","Used in radios, phones and audio systems.","Needs a suitable amplifier for many applications."]],
+["Buzzer","Sound output component",["Produces an audible sound when electrically driven.","Active buzzers contain an internal oscillator.","Passive buzzers need an external signal.","Used for alerts, alarms and feedback.","Check its operating voltage and current."]],
+["Motor","Electromechanical device",["Converts electrical energy into mechanical motion.","DC motors run from a DC supply.","Speed and direction can be controlled with suitable circuits.","Stepper and servo motors offer position control options.","Used in fans, robots and machines."]],
+["Display","Output device",["Shows numbers, text, symbols or graphics.","Examples include LCD, LED and OLED displays.","Different displays use different interfaces.","Used to show measurements and system status.","Can connect to controllers such as Arduino."]],
+["Battery","Power source",["Stores energy in chemical form.","Supplies DC electrical power to a circuit.","Specified by voltage, capacity and chemistry.","Rechargeable and non-rechargeable types are available.","Use the correct polarity and charging method."]]
+];
+
+const equipmentData = [
+["Digital Multimeter","Measuring instrument",["Measures DC and AC voltage, depending on the model.","Measures current and electrical resistance.","Many models test continuity and diodes.","Select the correct function and input socket before measuring.","Never measure current by placing the meter across a voltage source."]],
+["Analog Multimeter","Measuring instrument",["Uses a moving pointer and printed scale.","Measures voltage, current and resistance.","Needs correct range and scale selection.","Requires careful reading to avoid parallax error.","Useful for observing gradual changes in readings."]],
+["Oscilloscope","Testing instrument",["Displays electrical signals as waveforms.","Shows voltage against time.","Helps measure amplitude, period and frequency.","Can reveal noise, distortion and signal timing.","Used for testing analog and digital circuits."]],
+["Function Generator","Signal source",["Generates electrical test signals.","Common waveforms include sine, square and triangle.","Frequency and amplitude can usually be adjusted.","Some models provide offset and modulation controls.","Used to test amplifiers, filters and circuits."]],
+["DC Regulated Power Supply","Power equipment",["Provides a controlled DC output.","Voltage can usually be adjusted.","Many units have adjustable current limiting.","Used to power and test electronic circuits.","Check polarity and limits before connecting a circuit."]],
+["Soldering Station","Assembly equipment",["Heats a soldering tip to join electronic connections.","Temperature can be adjusted on many stations.","Used for PCB assembly and repair.","Requires solder, a clean tip and suitable technique.","Use ventilation and a safe stand while soldering."]],
+["Desoldering Pump","Repair tool",["Removes molten solder from a joint.","Uses suction to clear solder from through-hole connections.","Often called a solder sucker.","Useful when replacing or correcting components.","Heat the joint properly before activating the pump."]],
+["Desoldering Wick","Repair tool",["A braided copper strip used to remove solder.","Placed over a solder joint and heated with an iron.","Draws molten solder into the braid by capillary action.","Useful for cleaning pads and removing excess solder.","Use flux when needed and avoid overheating PCB pads."]],
+["Breadboard","Prototyping tool",["Allows circuits to be assembled without soldering.","Internal metal clips connect specific holes.","Power rails distribute supply connections on many models.","Useful for testing simple circuits and prototypes.","Check the board's internal connection layout before wiring."]],
+["PCB","Circuit board",["PCB means Printed Circuit Board.","Holds and electrically connects components.","Copper tracks form the circuit connections.","Available as single-sided, double-sided and multilayer boards.","Used in almost all electronic products."]],
+["Wire Stripper","Hand tool",["Removes insulation from electrical wires.","Helps expose the conductor without cutting it.","Often supports different wire sizes.","Used when preparing wires for terminals and soldering.","Choose the correct notch for the wire gauge."]],
+["Side Cutter","Hand tool",["Cuts component leads and small wires.","Has sharp cutting edges near the pivot.","Useful during PCB assembly and repair.","Do not use beyond its rated wire capacity.","Wear eye protection when trimming leads."]],
+["Needle-Nose Pliers","Hand tool",["Has long, narrow gripping jaws.","Bends and holds small component leads.","Helps work in tight spaces.","Useful for wiring and electronics assembly.","Avoid using it as a substitute for a wire cutter."]],
+["Screwdriver Set","Hand tool",["Tightens and loosens screws.","Includes different tip shapes and sizes.","Precision types are useful for small devices.","Helps assemble enclosures and terminal blocks.","Use a correctly sized tip to prevent damage."]],
+["LCR Meter","Measuring instrument",["Measures inductance, capacitance and resistance.","Can test passive electronic components.","Some models measure additional parameters such as ESR.","Useful for checking component values.","Select the correct test mode and frequency when required."]],
+["Logic Analyzer","Digital test instrument",["Captures digital signals over time.","Displays logic HIGH and LOW states.","Useful for protocols such as UART, SPI and I2C.","Helps inspect timing and communication problems.","Check input voltage compatibility before connecting."]],
+["Hot Air Rework Station","Repair equipment",["Blows controlled heated air onto components.","Used to remove and install surface-mount devices.","Temperature and airflow are adjustable on many models.","Useful for PCB repair and rework.","Protect nearby parts from excessive heat."]],
+["Electronic Load","Testing instrument",["Acts as a controllable electrical load.","Used to test power supplies and batteries.","Can operate in constant-current or other modes.","Helps evaluate voltage regulation and performance.","Set safe voltage, current and power limits."]]
+];
+
+const sensorData = [
+["Temperature Sensor","Environmental sensor",["Measures temperature of an object, surface or surrounding air.","Examples include LM35, DS18B20 and thermocouples.","Output may be analog or digital.","Used in climate monitoring and temperature control.","Choose a sensor with a suitable range and accuracy."]],
+["Humidity Sensor","Environmental sensor",["Measures moisture present in the air.","DHT11 and DHT22 are common digital sensor modules.","Often combined with temperature measurement.","Used in weather stations and room monitoring.","Keep the sensing element within its specified conditions."]],
+["Light Sensor","Optical sensor",["Detects the intensity of visible light.","LDR and photodiode are common light-sensitive devices.","Output can be used to estimate brightness.","Used in automatic lighting and display brightness control.","A suitable circuit converts the sensor response into a readable signal."]],
+["IR Sensor","Infrared sensor",["Uses infrared light to detect or communicate with objects.","Reflective types detect light returned from a surface.","Break-beam types detect interruption of an IR beam.","Used in obstacle detection and remote-control systems.","Performance depends on distance, surface and ambient light."]],
+["Ultrasonic Sensor","Distance sensor",["Measures distance using high-frequency sound waves.","HC-SR04 is a commonly used module.","Sends a pulse and measures the returning echo time.","Used in obstacle detection and distance measurement.","Soft or angled surfaces may reduce measurement reliability."]],
+["PIR Sensor","Motion sensor",["Detects changes in infrared radiation in its field of view.","Commonly used to detect movement of people or animals.","Often has adjustable sensitivity and delay.","Used in security alarms and automatic lighting.","It detects motion, not a person's identity."]],
+["Gas Sensor","Gas detection sensor",["Detects selected gases or changes in gas concentration.","MQ-series modules are common beginner examples.","Many require warm-up and calibration.","Used in gas monitoring and warning projects.","A hobby module is not a certified life-safety detector."]],
+["Sound Sensor","Acoustic sensor",["Detects sound or changes in sound level.","Usually contains a microphone and signal-conditioning circuit.","Some modules provide analog and digital outputs.","Used in sound-triggered projects and noise monitoring.","Readings depend on sensitivity and surrounding noise."]],
+["Soil Moisture Sensor","Agriculture sensor",["Estimates the moisture level in soil.","Commonly used in plant monitoring projects.","Some types use resistive probes; capacitive types are also available.","Can help control an automatic watering system.","Resistive probes may corrode over time."]],
+["Water Level Sensor","Level sensor",["Detects or estimates the level of water in a container.","Available as conductive, float and other sensor types.","Some modules provide analog level readings.","Used in tanks, pumps and water alarms.","Choose a sensor suitable for the liquid and installation."]],
+["Pressure Sensor","Pressure sensor",["Measures pressure of a gas or liquid.","Can provide analog or digital output.","Some types measure absolute, gauge or differential pressure.","Used in weather, industrial and medical equipment.","Select the pressure range and compatible fluid type."]],
+["Accelerometer","Motion sensor",["Measures acceleration along one or more axes.","Many modules measure X, Y and Z directions.","Can detect tilt, movement and vibration.","Used in phones, wearables and motion systems.","Some devices also estimate orientation relative to gravity."]],
+["Gyroscope","Motion sensor",["Measures angular velocity or rotational movement.","Often provides readings around X, Y and Z axes.","Commonly paired with an accelerometer in an IMU.","Used in drones, robotics and motion tracking.","Sensor readings can drift and may need calibration."]],
+["Hall Effect Sensor","Magnetic sensor",["Detects a magnetic field using the Hall effect.","Can detect a magnet without physical contact.","Available in digital switch and analog types.","Used for speed, position and current sensing.","Keep the magnet and sensor orientation in mind."]],
+["Flame Sensor","Optical detection sensor",["Detects light in a range associated with flames.","Many modules respond to infrared radiation.","Can provide analog or digital output.","Used in demonstration fire-detection projects.","It is not a replacement for a certified fire alarm."]],
+["Touch Sensor","Touch input sensor",["Detects a finger or conductive object touching a surface.","Capacitive types sense changes in capacitance.","Can work without a mechanical moving button.","Used in touch switches and control panels.","Sensitivity can be affected by moisture and electrical noise."]]
+];
+
+const arduinoData = [
+["Arduino UNO","Development board",["A widely used beginner-friendly microcontroller board.","The UNO R3 uses the ATmega328P microcontroller.","Provides digital I/O and analog input pins.","Suitable for learning, sensors and small automation projects.","Programmed using the Arduino IDE."]],
+["Arduino Mega 2560","Development board",["Uses the ATmega2560 microcontroller.","Provides more I/O pins than the classic UNO R3.","Has multiple hardware serial ports.","Useful for projects with many sensors and modules.","Common in robotics and larger prototypes."]],
+["Arduino Nano","Development board",["A compact board for space-limited projects.","Classic Nano versions use the ATmega328P.","Provides digital and analog I/O pins.","Can be mounted on a breadboard.","Programmed using compatible Arduino tools."]],
+["Arduino Leonardo","Development board",["Uses the ATmega32U4 microcontroller.","Can communicate with a computer as a USB keyboard or mouse.","Provides digital and analog I/O pins.","Useful for USB input-device projects.","Check board pin mappings when using libraries."]],
+["Arduino Micro","Development board",["A small board based on the ATmega32U4.","Supports native USB communication.","Can be used for compact controller projects.","Provides digital and analog I/O.","Useful where USB HID functionality is needed."]],
+["ESP32 Development Board","Wi-Fi/Bluetooth board",["Uses an ESP32 family microcontroller.","Many variants include Wi-Fi and Bluetooth connectivity.","Offers GPIO and common communication interfaces.","Used in IoT and wireless projects.","Check the exact board's logic voltage and pin limitations."]],
+["ESP8266 NodeMCU","Wi-Fi development board",["A development board based on the ESP8266 Wi-Fi chip.","Supports wireless network connectivity.","Often programmed with Arduino IDE or other tools.","Used in IoT and web-connected projects.","Its GPIO logic is 3.3 V; do not assume 5 V tolerance."]]
+];
+
+const equipmentExtras = [
+["Digital Storage Oscilloscope","Testing instrument",["Stores captured waveforms for later viewing.","Can display repeated and single-shot signals.","Provides measurement and trigger functions.","Useful for debugging changing signals.","Probe settings and grounding affect measurement accuracy."]],
+["Bench Power Supply","Power equipment",["Provides a stable supply for laboratory experiments.","Many models offer more than one output.","Current limiting helps protect a circuit.","Displays output voltage and current.","Use leads and settings appropriate for the circuit."]],
+["Variac / Variable AC Autotransformer","AC test equipment",["Provides an adjustable AC output voltage.","Useful for controlled AC testing.","An autotransformer does not provide electrical isolation.","Must be used with suitable protection and supervision.","Never assume its output is safe to touch."]],
+["Isolation Transformer","Safety/test equipment",["Transfers AC power through separate windings.","Provides galvanic isolation between input and output.","Used in some servicing and laboratory setups.","Does not make all electrical work safe.","Use proper protective practices and rated equipment."]]
+];
+
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function illustration(name,index){
+  const colors=["#4baaff","#63d6b0","#f2c56b","#bd9cff","#ff8e8e"];
+  const c=colors[index%colors.length];
+  const lower=name.toLowerCase();
+  let shape="";
+  if(lower.includes("resistor")) shape='<path d="M12 62H43M137 62H168" stroke="#d8e4ef" stroke-width="5"/><rect x="43" y="42" width="94" height="40" rx="7" fill="#a66c39" stroke="#eac18d" stroke-width="3"/><path d="M62 43V81M82 43V81M112 43V81" stroke="#f0d4a4" stroke-width="7"/>';
+  else if(lower.includes("capacitor")) shape='<path d="M90 15V49M90 75V115" stroke="#d8e4ef" stroke-width="5"/><path d="M55 49H125M55 75H125" stroke="'+c+'" stroke-width="7"/><path d="M68 49V75M112 49V75" stroke="#d8e4ef" stroke-width="2"/>';
+  else if(lower.includes("inductor")||lower.includes("transformer")) shape='<path d="M10 65H30M150 65H170" stroke="#d8e4ef" stroke-width="5"/><path d="M30 65c0-35 18-35 18 0s18 35 18 0 18-35 18 0 18 35 18 0 18-35 18 0 18 35 18 0" fill="none" stroke="'+c+'" stroke-width="7"/>';
+  else if(lower.includes("diode")||lower.includes("scr")||lower.includes("triac")) shape='<path d="M12 65H55M125 65H168" stroke="#d8e4ef" stroke-width="5"/><path d="M55 35L125 65L55 95Z" fill="'+c+'" stroke="#d9efff" stroke-width="3"/><path d="M125 32V98" stroke="#fff" stroke-width="6"/>';
+  else if(lower.includes("led")||lower.includes("photo")) shape='<path d="M90 72V120M72 72V120" stroke="#d8e4ef" stroke-width="5"/><path d="M54 60Q90 15 126 60Z" fill="'+c+'" stroke="#eaf5ff" stroke-width="3"/><path d="M115 25L135 8M125 42L151 30" stroke="#ffe48a" stroke-width="4"/>';
+  else if(lower.includes("transistor")||lower.includes("mosfet")||lower.includes("thyristor")) shape='<circle cx="90" cy="60" r="34" fill="#172c42" stroke="'+c+'" stroke-width="4"/><path d="M90 94V122M65 84L42 108M115 84L138 108" stroke="#dce8f3" stroke-width="5"/><text x="90" y="67" fill="#fff" text-anchor="middle" font-size="13">DEVICE</text>';
+  else if(lower.includes("ic")||lower.includes("amplifier")||lower.includes("regulator")) shape='<rect x="48" y="25" width="84" height="80" rx="7" fill="#182b40" stroke="'+c+'" stroke-width="4"/><rect x="65" y="43" width="50" height="44" rx="4" fill="#0a1422" stroke="#9ccfff" stroke-width="2"/><path d="M32 38H48M32 55H48M32 72H48M32 89H48M132 38H148M132 55H148M132 72H148M132 89H148" stroke="#d8e4ef" stroke-width="4"/>';
+  else if(lower.includes("switch")||lower.includes("button")||lower.includes("potentiometer")) shape='<rect x="42" y="38" width="96" height="58" rx="8" fill="#203b55" stroke="'+c+'" stroke-width="4"/><circle cx="90" cy="67" r="17" fill="'+c+'" stroke="#eaf5ff" stroke-width="3"/><path d="M90 84V119M65 96V120M115 96V120" stroke="#dce8f3" stroke-width="4"/>';
+  else if(lower.includes("relay")||lower.includes("fuse")||lower.includes("connector")) shape='<rect x="38" y="35" width="104" height="65" rx="8" fill="#1b3d55" stroke="'+c+'" stroke-width="4"/><path d="M52 67H75L90 48L108 67H128" fill="none" stroke="#e5f1ff" stroke-width="5"/><path d="M55 100V122M125 100V122" stroke="#d8e4ef" stroke-width="5"/>';
+  else if(lower.includes("motor")||lower.includes("speaker")||lower.includes("buzzer")||lower.includes("microphone")) shape='<circle cx="90" cy="63" r="42" fill="#203a54" stroke="'+c+'" stroke-width="5"/><circle cx="90" cy="63" r="23" fill="#091522" stroke="#a9d9ff" stroke-width="3"/><path d="M72 103V122M108 103V122" stroke="#d8e4ef" stroke-width="5"/>';
+  else if(lower.includes("display")) shape='<rect x="28" y="27" width="124" height="82" rx="8" fill="#172d42" stroke="'+c+'" stroke-width="4"/><rect x="42" y="40" width="96" height="55" rx="4" fill="#071a27" stroke="#83d6bb" stroke-width="2"/><text x="90" y="76" fill="#8ff0c7" text-anchor="middle" font-size="25">123</text>';
+  else if(lower.includes("battery")) shape='<rect x="42" y="35" width="96" height="65" rx="8" fill="#263b52" stroke="'+c+'" stroke-width="4"/><rect x="75" y="25" width="30" height="10" fill="#d9e4ef"/><path d="M90 48V87M72 67H108" stroke="#eaf5ff" stroke-width="5"/>';
+  else if(lower.includes("sensor")||lower.includes("accelerometer")||lower.includes("gyroscope")||lower.includes("hall")) shape='<rect x="43" y="28" width="94" height="78" rx="9" fill="#176b50" stroke="'+c+'" stroke-width="4"/><rect x="70" y="47" width="40" height="37" rx="5" fill="#101e2c" stroke="#c6e8ff" stroke-width="3"/><path d="M58 106V122M80 106V122M102 106V122M124 106V122" stroke="#d8c99c" stroke-width="4"/>';
+  else shape='<rect x="42" y="30" width="96" height="76" rx="9" fill="#203a54" stroke="'+c+'" stroke-width="4"/><path d="M58 51H122M58 68H122M58 85H105" stroke="#d8eaff" stroke-width="5"/>';
+  return `<svg viewBox="0 0 180 140" role="img" aria-label="${esc(name)} illustration">${shape}</svg>`;
+}
+function card(item,index){
+  const [name,tag,points]=item;
+  return `<article class="card" data-search="${esc((name+" "+tag+" "+points.join(" ")).toLowerCase())}">
+    <div class="art">${illustration(name,index)}</div>
+    <div class="content"><h3>${esc(name)}</h3><ul>${points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><span class="tag">${esc(tag)}</span></div>
+  </article>`;
+}
+function render(id,data){document.getElementById(id).innerHTML=data.map(card).join("");}
+render("componentGrid",componentData);
+render("equipmentGrid",equipmentData.concat(equipmentExtras));
+render("sensorGrid",sensorData);
+render("arduinoGrid",arduinoData);
+
+const search=document.getElementById("search");
+const count=document.getElementById("count");
+search.addEventListener("input",()=>{
+  const q=search.value.trim().toLowerCase();
+  let visible=0;
+  document.querySelectorAll(".card").forEach(el=>{
+    const show=el.dataset.search.includes(q);
+    el.style.display=show?"flex":"none";
+    if(show) visible++;
+  });
+  count.textContent=q?`${visible} matching topics`:`${componentData.length} components`;
+});
+</script>
+</body>
+</html>
